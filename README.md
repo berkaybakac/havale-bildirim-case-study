@@ -1,8 +1,8 @@
 # Havale Bildirim
 
-I designed and built a Windows app that lets retail cashiers confirm incoming bank transfers at the till. It raises an alert typically within half a minute of the bank's timestamp, prints an optional thermal receipt and freezes an itemized report at shift close. One till handled about ten transfers a day in November 2026. <!-- HB-021 HB-001 HB-011 SF-06 SF-09 -->
+**When is a bank transfer really new, and who decides whether its receipt prints again? Those two questions shaped the Windows app I built to tell a cashier that a customer's transfer has arrived, typically within half a minute of the bank's timestamp. One till handles about ten transfers a day.** <!-- HB-021 HB-001 HB-017 SF-06 SF-09 -->
 
-I owned the C#/.NET integration, installer and field support. SQLite deduplicates transfers across overlapping bank reads, and pending alerts resume after a restart without taking keyboard focus. The app resends an uncertain receipt only as a cashier-approved marked copy. <!-- HB-001 HB-002 HB-003 HB-004 HB-014 -->
+The app reads the bank in overlapping passes and advances its checkpoint only after a complete window, and a stable identity for each movement lets SQLite record every transfer once. If the app cannot tell whether a receipt reached the printer, it never prints it again by itself: the cashier can approve a reprint, marked as a copy. Pending alerts come back after a restart without taking keyboard focus from the till, and the shift closes with a frozen itemized report. <!-- HB-001 HB-002 HB-003 HB-004 HB-006 HB-011 HB-014 -->
 
 [Field results](#what-happened-at-the-counter) · [Architecture](docs/architecture.md) · [Design decisions](docs/decisions.md) · [Operations](docs/operations.md)
 
@@ -35,4 +35,4 @@ Collected on v1.1.3, the export covers one till and one reported bank connection
 
 **Support a running till.** A per-user watchdog restarts the app in the signed-in session, upgrades preserve local delivery history, and the support export distinguishes bank polls, displayed alerts and printer sends. <!-- HB-004 HB-007 HB-009 HB-010 HB-014 HB-017 HB-020 HB-021 -->
 
-Related case studies · [Restaurant Order Pickup](https://github.com/berkaybakac/restaurant-pickup-case-study) · [Turnstile Device Agent](https://github.com/berkaybakac/turnstile-case-study) · [engineering case index](https://github.com/berkaybakac/berkaybakac/blob/main/case-studies.md#user-content-havale-bildirim)
+Related case studies · [Restaurant Order Pickup](https://github.com/berkaybakac/restaurant-pickup-case-study) · [Turnstile Device Agent](https://github.com/berkaybakac/turnstile-case-study) · [engineering case index](https://github.com/berkaybakac/berkaybakac/blob/main/case-studies.md#havale-bildirim)
